@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadwal Gym Pemula · King Raja, Mas Agus & Chandra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --iron:#17181A;
+    --iron-2:#201F22;
+    --chalk:#F3F0E9;
+    --chalk-dim:#B9B5AC;
+    --rust:#C1440E;
+    --rust-2:#E85C22;
+    --steel:#4A4E55;
+    --steel-2:#31343A;
+    --yellow:#E8B23D;
+    --green:#5FA97A;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--iron);
+    color:var(--chalk);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    padding-bottom:80px;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(193,68,14,0.10), transparent 40%),
+      radial-gradient(circle at 90% 10%, rgba(232,178,61,0.06), transparent 35%);
+  }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 20px; }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:56px 20px 40px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--rust-2);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:2px;
+    background:var(--rust-2);
+    display:inline-block;
+  }
+  h1.title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(46px, 9vw, 92px);
+    line-height:0.92;
+    letter-spacing:1px;
+    color:var(--chalk);
+    text-transform:uppercase;
+  }
+  h1.title span{ color:var(--rust-2); }
+  .subtitle{
+    margin-top:16px;
+    max-width:520px;
+    color:var(--chalk-dim);
+    font-size:15.5px;
+    line-height:1.6;
+  }
+
+  .crew{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:28px;
+  }
+  .crew .member{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--iron-2);
+    border:1px solid rgba(255,255,255,0.09);
+    padding:9px 16px 9px 10px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:600;
+  }
+  .crew .dot{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--rust-2);
+    flex-shrink:0;
+  }
+  .crew .member:nth-child(2) .dot{ background:var(--yellow); }
+  .crew .member:nth-child(3) .dot{ background:#7FBF9E; }
+
+  /* ---------- RULES BAR ---------- */
+  .rules{
+    margin-top:34px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .rules .cell{
+    background:var(--iron-2);
+    padding:18px 20px;
+  }
+  .rules .cell .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--rust-2);
+    letter-spacing:2px;
+  }
+  .rules .cell .lbl{
+    margin-top:6px;
+    font-weight:700;
+    font-size:15px;
+  }
+  .rules .cell .val{
+    margin-top:2px;
+    font-size:12.5px;
+    color:var(--chalk-dim);
+  }
+
+  /* ---------- GALLERY SLIDER ---------- */
+  .gallery{ padding:34px 0 6px; }
+  .gallery-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:14px;
+  }
+  .gallery-head .wk{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:26px;
+    letter-spacing:1px;
+  }
+  .gallery-head .hint{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--chalk-dim);
+  }
+  .slider{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    aspect-ratio:16/7.5;
+    background:var(--iron-2);
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .slides{
+    display:flex;
+    height:100%;
+    transition:transform .45s cubic-bezier(.65,0,.35,1);
+  }
+  .slide{
+    min-width:100%;
+    height:100%;
+    position:relative;
+  }
+  .slide img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .slide .cap{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    padding:16px 18px;
+    background:linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+    font-size:13px;
+    font-weight:600;
+  }
+  .slider .nav{
+    position:absolute;
+    top:50%; transform:translateY(-50%);
+    width:38px; height:38px;
+    border-radius:50%;
+    border:none;
+    background:rgba(23,24,26,0.55);
+    color:var(--chalk);
+    font-size:17px;
+    cursor:pointer;
+    backdrop-filter:blur(4px);
+    display:flex; align-items:center; justify-content:center;
+    transition:background .15s ease;
+  }
+  .slider .nav:hover{ background:rgba(193,68,14,0.75); }
+  .slider .nav.prev{ left:12px; }
+  .slider .nav.next{ right:12px; }
+  .dots{
+    position:absolute;
+    bottom:12px; left:0; right:0;
+    display:flex; justify-content:center; gap:7px;
+  }
+  .dots .dot-btn{
+    width:7px; height:7px; border-radius:50%;
+    background:rgba(255,255,255,0.35);
+    border:none; cursor:pointer;
+    transition:background .15s ease, width .15s ease;
+  }
+  .dots .dot-btn.active{ background:var(--rust-2); width:20px; border-radius:5px; }
+
+  /* ---------- LEGEND / NAV ---------- */
+  .legend{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:14px;
+    padding:28px 0 16px;
+  }
+  .legend .chips{ display:flex; gap:10px; flex-wrap:wrap; }
+  .chip{
+    font-size:12px;
+    font-weight:600;
+    padding:6px 12px;
+    border-radius:999px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    border:1px solid rgba(255,255,255,0.1);
+    color:var(--chalk-dim);
+  }
+  .chip i{ width:8px; height:8px; border-radius:2px; display:inline-block; }
+  .chip.gym i{ background:var(--rust-2); }
+  .chip.rest i{ background:var(--steel); }
+  .chip.today i{ background:var(--yellow); }
+  .chip.done i{ background:var(--green); }
+
+  .jump-today{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    background:var(--rust);
+    color:var(--chalk);
+    border:none;
+    padding:10px 18px;
+    border-radius:999px;
+    cursor:pointer;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .jump-today:hover{ background:var(--rust-2); transform:translateY(-1px); }
+  .jump-today:focus-visible{ outline:2px solid var(--yellow); outline-offset:2px; }
+
+  /* ---------- WEEK BLOCK ---------- */
+  .week{ margin-top:10px; }
+  .week-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    padding:22px 2px 12px;
+    position:sticky;
+    top:0;
+    background:linear-gradient(var(--iron) 78%, transparent);
+    z-index:5;
+  }
+  .week-head .wk{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:26px;
+    letter-spacing:1px;
+    color:var(--chalk);
+  }
+  .week-head .range{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--chalk-dim);
+  }
+
+  .days{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px,1fr));
+    gap:12px;
+  }
+
+  .day-card{
+    background:var(--iron-2);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:var(--radius);
+    padding:18px;
+    position:relative;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .day-card:hover{ border-color:rgba(255,255,255,0.18); }
+  .day-card.rest{ background:transparent; }
+  .day-card.rest .exlist{ color:var(--chalk-dim); }
+  .day-card.done{ border-color:rgba(95,169,122,0.55); }
+
+  .day-card .top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+  }
+  .day-card .date-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:26px;
+    font-weight:700;
+    line-height:1;
+  }
+  .day-card .day-name{
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--chalk-dim);
+    margin-top:4px;
+  }
+  .badge{
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:5px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .badge.gym{ background:rgba(193,68,14,0.18); color:var(--rust-2); }
+  .badge.rest{ background:rgba(74,78,85,0.35); color:var(--chalk-dim); }
+  .badge.done{ background:rgba(95,169,122,0.2); color:var(--green); }
+
+  .workout-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:22px;
+    letter-spacing:0.5px;
+    margin-top:14px;
+    color:var(--chalk);
+  }
+  .day-card.rest .workout-title{ color:var(--chalk-dim); }
+
+  .exlist{
+    margin-top:10px;
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .exlist li{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    font-size:13px;
+    padding-bottom:6px;
+    border-bottom:1px dashed rgba(255,255,255,0.08);
+  }
+  .exlist li:last-child{ border-bottom:none; padding-bottom:0; }
+  .exlist .exname{ color:var(--chalk); }
+  .exlist .exset{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--chalk-dim);
+    flex-shrink:0;
+  }
+
+  /* today marking - chalk circle signature */
+  .day-card.is-today{
+    border-color:var(--yellow);
+    box-shadow:0 0 0 1px rgba(232,178,61,0.25);
+  }
+  .today-mark{
+    position:absolute;
+    top:-14px;
+    right:10px;
+    display:flex;
+    align-items:center;
+  }
+  .today-mark svg{
+    width:100px;
+    height:52px;
+    overflow:visible;
+  }
+  .today-mark span{
+    position:absolute;
+    left:0; right:0; top:11px;
+    text-align:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:1.5px;
+    color:var(--yellow);
+    font-weight:700;
+  }
+
+  /* ---------- PROOF ACTIONS ---------- */
+  .actions{
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid rgba(255,255,255,0.08);
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .btn-tandai, .btn-foto{
+    flex:1;
+    min-width:110px;
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.3px;
+    padding:9px 10px;
+    border-radius:9px;
+    border:1px solid rgba(255,255,255,0.12);
+    background:transparent;
+    color:var(--chalk-dim);
+    cursor:pointer;
+    text-align:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    transition:all .15s ease;
+  }
+  .btn-tandai:hover, .btn-foto:hover{ border-color:rgba(255,255,255,0.3); color:var(--chalk); }
+  .btn-tandai.active{
+    background:rgba(95,169,122,0.15);
+    border-color:rgba(95,169,122,0.5);
+    color:var(--green);
+  }
+  .btn-foto input{ display:none; }
+
+  .proof-photo{
+    margin-top:10px;
+    position:relative;
+    border-radius:9px;
+    overflow:hidden;
+    aspect-ratio:16/9;
+    display:none;
+  }
+  .proof-photo.has-photo{ display:block; }
+  .proof-photo img{
+    width:100%; height:100%;
+    object-fit:cover;
+    cursor:zoom-in;
+  }
+  .proof-photo .rm{
+    position:absolute;
+    top:6px; right:6px;
+    width:24px; height:24px;
+    border-radius:50%;
+    border:none;
+    background:rgba(23,24,26,0.75);
+    color:var(--chalk);
+    font-size:13px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .proof-photo .rm:hover{ background:var(--rust); }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed; inset:0;
+    background:rgba(10,10,11,0.9);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    padding:30px;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox img{
+    max-width:100%; max-height:90vh;
+    border-radius:10px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  .lightbox .close{
+    position:absolute;
+    top:22px; right:26px;
+    width:38px; height:38px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,0.1);
+    color:var(--chalk);
+    font-size:18px;
+    cursor:pointer;
+  }
+
+  /* ---------- FOOTER NOTE ---------- */
+  .note{
+    margin-top:48px;
+    padding:22px 20px;
+    border:1px dashed rgba(255,255,255,0.15);
+    border-radius:var(--radius);
+    color:var(--chalk-dim);
+    font-size:13.5px;
+    line-height:1.7;
+  }
+  .note b{ color:var(--chalk); }
+
+  footer.f{
+    margin-top:36px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,0.08);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--chalk-dim);
+    letter-spacing:0.5px;
+  }
+
+  @media (max-width:560px){
+    .rules{ grid-template-columns:1fr; }
+    .legend{ flex-direction:column; align-items:flex-start; }
+    .slider{ aspect-ratio:4/5; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Program 4 Minggu · Untuk Pemula</div>
+    <h1 class="title">Jadwal <span>Gym</span><br>Pemula.</h1>
+    <p class="subtitle">Rutinitas latihan bareng, lima hari kerja lima hari angkat. Konsisten dulu, berat belakangan.</p>
+
+    <div class="crew">
+      <div class="member"><span class="dot"></span>King Raja</div>
+      <div class="member"><span class="dot"></span>Mas Agus</div>
+      <div class="member"><span class="dot"></span>Chandra</div>
+    </div>
+
+    <div class="rules">
+      <div class="cell">
+        <div class="num">01</div>
+        <div class="lbl">Senin – Jumat</div>
+        <div class="val">Gym, sesuai split harian</div>
+      </div>
+      <div class="cell">
+        <div class="num">02</div>
+        <div class="lbl">Sabtu – Minggu</div>
+        <div class="val">Rest day, pemulihan otot</div>
+      </div>
+      <div class="cell">
+        <div class="num">03</div>
+        <div class="lbl">Aturan Dasar</div>
+        <div class="val">Pemanasan 5 menit sebelum mulai</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ---------- GALLERY SLIDER ---------- -->
+  <section class="gallery">
+    <div class="gallery-head">
+      <span class="wk">Galeri</span>
+      <span class="hint">Ganti array SLIDER_IMAGES di kode buat pasang foto sendiri</span>
+    </div>
+    <div class="slider" id="slider">
+      <div class="slides" id="slidesTrack"></div>
+      <button class="nav prev" id="prevBtn" aria-label="Sebelumnya">←</button>
+      <button class="nav next" id="nextBtn" aria-label="Selanjutnya">→</button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <div class="legend">
+    <div class="chips">
+      <span class="chip gym"><i></i>Hari Gym</span>
+      <span class="chip rest"><i></i>Rest Day</span>
+      <span class="chip today"><i></i>Hari Ini</span>
+      <span class="chip done"><i></i>Sudah Ditandai</span>
+    </div>
+    <button class="jump-today" id="jumpToday">Lompat ke hari ini →</button>
+  </div>
+
+  <div id="weeks"></div>
+
+  <div class="note">
+    <b>Catatan buat pemula:</b> fokus ke gerakan yang benar dulu sebelum nambah beban. Kalau otot masih pegal parah pas jadwal gym datang lagi, istirahat 1 hari ekstra nggak masalah. Minum air putih cukup, tidur 7–8 jam, dan makan protein biar hasil latihan nggak sia-sia.
+    <br><br>
+    <b>Soal tombol Tandai &amp; Foto:</b> status dan foto bukti disimpan di browser masing-masing HP/laptop (localStorage), bukan di server bersama. Artinya kalau King Raja tandai selesai di HP-nya, Mas Agus dan Chandra nggak otomatis lihat itu di HP mereka — tiap orang tandai punya sendiri-sendiri. Kalau nanti mau semua bisa lihat progres bertiga secara real-time, itu perlu ditambah database (misal Firebase/Supabase), tinggal bilang aja kalau mau dibantu.
+  </div>
+
+  <footer class="f">JADWAL GYM PEMULA — KING RAJA · MAS AGUS · CHANDRA</footer>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="close" id="lightboxClose">✕</button>
+  <img id="lightboxImg" src="" alt="Bukti foto gym">
+</div>
+
+<script>
+  /* =======================================================
+     GALERI SLIDER — ganti/tambah gambar di array ini
+     ======================================================= */
+  const SLIDER_IMAGES = [
+    { src: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=80", caption: "Hari pertama, semangat penuh 🔥" },
+    { src: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80", caption: "Latihan angkatan bareng" },
+    { src: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200&q=80", caption: "Fokus sama teknik dulu" },
+    { src: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1200&q=80", caption: "Konsisten dulu, berat belakangan" },
+  ];
+
+  const slidesTrack = document.getElementById("slidesTrack");
+  const dotsWrap = document.getElementById("dots");
+  let slideIndex = 0;
+  let autoplayTimer;
+
+  function renderSlider(){
+    slidesTrack.innerHTML = SLIDER_IMAGES.map(img => `
+      <div class="slide">
+        <img src="${img.src}" alt="${img.caption || 'Foto gym'}" loading="lazy">
+        ${img.caption ? `<div class="cap">${img.caption}</div>` : ""}
+      </div>
+    `).join("");
+
+    dotsWrap.innerHTML = SLIDER_IMAGES.map((_, i) =>
+      `<button class="dot-btn ${i===0 ? "active" : ""}" data-i="${i}" aria-label="Slide ${i+1}"></button>`
+    ).join("");
+  }
+
+  function goToSlide(i){
+    slideIndex = (i + SLIDER_IMAGES.length) % SLIDER_IMAGES.length;
+    slidesTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+    document.querySelectorAll(".dot-btn").forEach((d, idx) => {
+      d.classList.toggle("active", idx === slideIndex);
+    });
+  }
+
+  function startAutoplay(){
+    stopAutoplay();
+    autoplayTimer = setInterval(() => goToSlide(slideIndex + 1), 4500);
+  }
+  function stopAutoplay(){ if(autoplayTimer) clearInterval(autoplayTimer); }
+
+  renderSlider();
+  goToSlide(0);
+  startAutoplay();
+
+  document.getElementById("prevBtn").addEventListener("click", () => { goToSlide(slideIndex - 1); startAutoplay(); });
+  document.getElementById("nextBtn").addEventListener("click", () => { goToSlide(slideIndex + 1); startAutoplay(); });
+  dotsWrap.addEventListener("click", e => {
+    const btn = e.target.closest(".dot-btn");
+    if(!btn) return;
+    goToSlide(parseInt(btn.dataset.i, 10));
+    startAutoplay();
+  });
+  document.getElementById("slider").addEventListener("mouseenter", stopAutoplay);
+  document.getElementById("slider").addEventListener("mouseleave", startAutoplay);
+
+  /* =======================================================
+     JADWAL GYM
+     ======================================================= */
+  const WORKOUTS = {
+    1: { title: "Dada & Trisep", ex: [
+        ["Push Up", "3x10-12"], ["Dumbbell Bench Press", "3x10"],
+        ["Incline Push Up", "3x10"], ["Triceps Dips (assisted)", "3x10"],
+        ["Triceps Pushdown", "3x12"],
+    ]},
+    2: { title: "Punggung & Bisep", ex: [
+        ["Lat Pulldown", "3x10"], ["Seated Cable Row", "3x10"],
+        ["Assisted Pull Up", "3x8"], ["Dumbbell Bicep Curl", "3x12"],
+        ["Hammer Curl", "3x12"],
+    ]},
+    3: { title: "Kaki", ex: [
+        ["Bodyweight Squat", "3x15"], ["Leg Press", "3x12"],
+        ["Leg Extension", "3x12"], ["Leg Curl", "3x12"],
+        ["Standing Calf Raise", "3x15"],
+    ]},
+    4: { title: "Bahu & Perut", ex: [
+        ["Dumbbell Shoulder Press", "3x10"], ["Lateral Raise", "3x12"],
+        ["Front Raise", "3x12"], ["Plank", "3x30 detik"],
+        ["Sit Up", "3x15"],
+    ]},
+    5: { title: "Full Body & Kardio Ringan", ex: [
+        ["Jalan Cepat / Treadmill", "15-20 menit"],
+        ["Circuit: Squat + Push Up + Row", "2-3 putaran"],
+        ["Plank", "2x30 detik"], ["Stretching Penutup", "10 menit"],
+    ]}
+  };
+
+  const DAY_NAMES = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  const MONTH_NAMES = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+
+  function fmtDate(d){ return d.getDate().toString().padStart(2,"0"); }
+  function fmtRange(start,end){
+    const sameMonth = start.getMonth() === end.getMonth();
+    const s = `${start.getDate()} ${sameMonth ? "" : MONTH_NAMES[start.getMonth()]}`.trim();
+    const e = `${end.getDate()} ${MONTH_NAMES[end.getMonth()]}`;
+    return `${s} – ${e}`;
+  }
+  function isoDate(d){
+    const y = d.getFullYear();
+    const m = (d.getMonth()+1).toString().padStart(2,"0");
+    const day = d.getDate().toString().padStart(2,"0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function chalkCircleSVG(){
+    return `<svg viewBox="0 0 100 52" fill="none">
+      <path d="M12 30 C 8 14, 30 4, 55 5 C 82 6, 96 16, 90 28 C 84 42, 55 48, 30 44 C 14 41, 6 34, 14 26"
+        stroke="#E8B23D" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+    </svg>`;
+  }
+
+  /* ---- localStorage helpers ---- */
+  const doneKey = ds => `gym-done-${ds}`;
+  const photoKey = ds => `gym-photo-${ds}`;
+  const isDone = ds => localStorage.getItem(doneKey(ds)) === "1";
+  const getPhoto = ds => localStorage.getItem(photoKey(ds));
+
+  function buildSchedule(){
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    const totalDays = 30;
+    const days = [];
+    for(let i=0;i<totalDays;i++){
+      const d = new Date(today);
+      d.setDate(today.getDate()+i);
+      days.push(d);
+    }
+
+    const weeksEl = document.getElementById("weeks");
+    let weekIndex = 1;
+
+    for(let i=0;i<days.length;i+=7){
+      const chunk = days.slice(i, i+7);
+      const weekSection = document.createElement("section");
+      weekSection.className = "week";
+
+      const head = document.createElement("div");
+      head.className = "week-head";
+      head.innerHTML = `<span class="wk">Minggu ${weekIndex}</span><span class="range">${fmtRange(chunk[0], chunk[chunk.length-1])}</span>`;
+      weekSection.appendChild(head);
+
+      const grid = document.createElement("div");
+      grid.className = "days";
+
+      chunk.forEach(d=>{
+        const dow = d.getDay();
+        const isToday = d.getTime() === today.getTime();
+        const isGymDay = dow >= 1 && dow <= 5;
+        const ds = isoDate(d);
+        const done = isDone(ds);
+        const photo = getPhoto(ds);
+
+        const card = document.createElement("div");
+        card.className = "day-card " + (isGymDay ? "gym" : "rest") + (isToday ? " is-today" : "") + (done ? " done" : "");
+        card.dataset.date = ds;
+        if(isToday) card.id = "today-card";
+
+        let inner = `
+          <div class="top">
+            <div>
+              <div class="date-num">${fmtDate(d)}</div>
+              <div class="day-name">${DAY_NAMES[dow]}</div>
+            </div>
+            <span class="badge ${done ? "done" : (isGymDay ? "gym" : "rest")}">${done ? "Selesai" : (isGymDay ? "Gym" : "Rest")}</span>
+          </div>
+        `;
+
+        if(isGymDay){
+          const w = WORKOUTS[dow];
+          inner += `<div class="workout-title">${w.title}</div>`;
+          inner += `<ul class="exlist">`;
+          w.ex.forEach(([name,set])=>{
+            inner += `<li><span class="exname">${name}</span><span class="exset">${set}</span></li>`;
+          });
+          inner += `</ul>`;
+        } else {
+          inner += `<div class="workout-title">Rest Day</div>`;
+          inner += `<ul class="exlist"><li><span class="exname">Pemulihan otot, tidur cukup</span></li></ul>`;
+        }
+
+        if(isToday){
+          inner += `<div class="today-mark">${chalkCircleSVG()}<span>HARI INI</span></div>`;
+        }
+
+        inner += `
+          <div class="actions">
+            <button class="btn-tandai ${done ? "active" : ""}" data-date="${ds}">
+              ${done ? "✓ Sudah Ditandai" : "Tandai Selesai"}
+            </button>
+            <label class="btn-foto">
+              + Foto
+              <input type="file" accept="image/*" data-date="${ds}" class="foto-input">
+            </label>
+          </div>
+          <div class="proof-photo ${photo ? "has-photo" : ""}" data-date="${ds}">
+            ${photo ? `<img src="${photo}" alt="Bukti gym ${ds}"><button class="rm" data-date="${ds}">✕</button>` : ""}
+          </div>
+        `;
+
+        card.innerHTML = inner;
+        grid.appendChild(card);
+      });
+
+      weekSection.appendChild(grid);
+      weeksEl.appendChild(weekSection);
+      weekIndex++;
+    }
+  }
+
+  buildSchedule();
+
+  document.getElementById("jumpToday").addEventListener("click", ()=>{
+    const el = document.getElementById("today-card");
+    if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  /* ---- Tandai selesai ---- */
+  document.getElementById("weeks").addEventListener("click", e=>{
+    const btn = e.target.closest(".btn-tandai");
+    if(!btn) return;
+    const ds = btn.dataset.date;
+    const card = btn.closest(".day-card");
+    const nowDone = !isDone(ds);
+    localStorage.setItem(doneKey(ds), nowDone ? "1" : "0");
+    card.classList.toggle("done", nowDone);
+    btn.classList.toggle("active", nowDone);
+    btn.textContent = nowDone ? "✓ Sudah Ditandai" : "Tandai Selesai";
+    const badge = card.querySelector(".badge");
+    const isGymDay = card.classList.contains("gym");
+    badge.className = "badge " + (nowDone ? "done" : (isGymDay ? "gym" : "rest"));
+    badge.textContent = nowDone ? "Selesai" : (isGymDay ? "Gym" : "Rest");
+  });
+
+  /* ---- Upload foto bukti ---- */
+  document.getElementById("weeks").addEventListener("change", e=>{
+    const input = e.target.closest(".foto-input");
+    if(!input || !input.files[0]) return;
+    const ds = input.dataset.date;
+    const file = input.files[0];
+
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      const dataUrl = reader.result;
+      localStorage.setItem(photoKey(ds), dataUrl);
+      const proofWrap = document.querySelector(`.proof-photo[data-date="${ds}"]`);
+      proofWrap.classList.add("has-photo");
+      proofWrap.innerHTML = `<img src="${dataUrl}" alt="Bukti gym ${ds}"><button class="rm" data-date="${ds}">✕</button>`;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  /* ---- Hapus foto & buka lightbox ---- */
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+
+  document.getElementById("weeks").addEventListener("click", e=>{
+    const rm = e.target.closest(".rm");
+    if(rm){
+      const ds = rm.dataset.date;
+      localStorage.removeItem(photoKey(ds));
+      const proofWrap = document.querySelector(`.proof-photo[data-date="${ds}"]`);
+      proofWrap.classList.remove("has-photo");
+      proofWrap.innerHTML = "";
+      return;
+    }
+    const img = e.target.closest(".proof-photo img");
+    if(img){
+      lightboxImg.src = img.src;
+      lightbox.classList.add("open");
+    }
+  });
+
+  document.getElementById("lightboxClose").addEventListener("click", ()=> lightbox.classList.remove("open"));
+  lightbox.addEventListener("click", e=>{ if(e.target === lightbox) lightbox.classList.remove("open"); });
+</script>
+
+</body>
+</html>
